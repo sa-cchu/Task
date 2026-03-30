@@ -1,0 +1,67 @@
+package controller.user;
+
+import java.io.IOException;
+import java.util.List;
+
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import dao.ProjectDAO;
+import domain.Task;
+import dto.ProjectDTO;
+import validation.Validation;
+
+@WebServlet("/userTaskAdd")
+public class UserTaskAddController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		ProjectDAO projectDAO = new ProjectDAO();
+		List<ProjectDTO> projectList = projectDAO.projectFind();
+		request.setAttribute("projectList", projectList);
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/user/userTaskAdd.jsp");
+		rd.forward(request, response);
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		request.setCharacterEncoding("UTF-8");
+		String projectId = request.getParameter("projectId");
+		String employeeId = request.getParameter("employeeId");
+		String taskDetail = request.getParameter("taskDetail");
+		String y = request.getParameter("limitYear");
+		String m = request.getParameter("limitMonth");
+		String d = request.getParameter("limitDay");
+		String taskLimit = y + "-" + m + "-" + d;
+		String taskImportance = request.getParameter("taskImportance");
+
+		Validation validation = new Validation();
+		validation.isBlank("プロジェクトID", projectId);
+		validation.isBlank("タスク内容", taskDetail);
+		validation.length("タスク内容", taskDetail, 1, 10);
+		validation.isNum("プロジェクトID", projectId);
+
+		if (validation.hasErrorMsg()) {
+			request.setAttribute("errorMsg", validation.getErrorMsgList());
+			ProjectDAO projectDAO = new ProjectDAO();
+			List<ProjectDTO> projectList = projectDAO.projectFind();
+			request.setAttribute("projectList", projectList);
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/user/userTaskAdd.jsp");
+			rd.forward(request, response);
+			return;
+		}
+		
+		int projectIdInt = Integer.parseInt(projectId);
+		int employeeIdInt = Integer.parseInt(employeeId);
+		Task task = new Task(projectIdInt, employeeIdInt, taskDetail, taskLimit, taskImportance);
+		request.setAttribute("task", task);
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/user/userTaskAddConfirm.jsp");
+		rd.forward(request, response);
+	}
+
+}
