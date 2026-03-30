@@ -26,7 +26,7 @@ public class ProjectDeleteController extends HttpServlet {
 		List<ProjectDTO> projectList = projectDAO.projectFind();
 		request.setAttribute("projectList", projectList);
 
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectDelete.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectDelete.jsp");
 		rd.forward(request, response);
 	}
 
@@ -43,7 +43,7 @@ public class ProjectDeleteController extends HttpServlet {
 			List<ProjectDTO> projectList = projectDAO.projectFind();
 			request.setAttribute("projectList", projectList);
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectDelete.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectDelete.jsp");
 			rd.forward(request, response);
 			return;
 		}
@@ -55,14 +55,14 @@ public class ProjectDeleteController extends HttpServlet {
 		boolean result = deleteService.projectDeleteDo(procject);
 
 		if (result == true) {
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectDeleteDone.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectDeleteDone.jsp");
 			rd.forward(request, response);
 		} else {
 			ProjectDAO projectDAO = new ProjectDAO();
 			List<ProjectDTO> projectList = projectDAO.projectFind();
 			request.setAttribute("projectList", projectList);
 			request.setAttribute("deleteError", "プロジェクト情報の削除に失敗しました");
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectDelete.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectDelete.jsp");
 			rd.forward(request, response);
 		}
 	}

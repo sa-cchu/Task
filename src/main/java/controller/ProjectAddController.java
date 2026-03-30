@@ -18,7 +18,7 @@ public class ProjectAddController extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectAdd.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectAdd.jsp");
 		rd.forward(request, response);
 	}
 
@@ -44,7 +44,7 @@ public class ProjectAddController extends HttpServlet {
 
 		if (validation.hasErrorMsg()) {
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectAdd.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectAdd.jsp");
 			rd.forward(request, response);
 			return;
 		}
@@ -52,7 +52,7 @@ public class ProjectAddController extends HttpServlet {
 		Project project = new Project(projectName, client, receptionDate, projectLimit);
 
 		request.setAttribute("project", project);
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectAddConfirm.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectAddConfirm.jsp");
 		rd.forward(request, response);
 
 	}

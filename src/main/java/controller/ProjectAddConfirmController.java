@@ -31,13 +31,13 @@ public class ProjectAddConfirmController extends HttpServlet {
 		boolean result = addService.projectEntryDo(project);
 		
 		if(result == true) {
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectAddDone.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectAddDone.jsp");
 			rd.forward(request, response);
 		}else {
 			Validation validation = new Validation();
 			validation.addErrorMsg("プロジェクトの登録に失敗しました");
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectAdd.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectAdd.jsp");
 			rd.forward(request, response);
 		}
 	}

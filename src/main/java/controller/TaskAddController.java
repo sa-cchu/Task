@@ -29,7 +29,7 @@ public class TaskAddController extends HttpServlet {
 		ProjectDAO projectDAO = new ProjectDAO();
 		List<ProjectDTO> projectList = projectDAO.projectFind();
 		request.setAttribute("projectList", projectList);
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskAdd.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskAdd.jsp");
 		rd.forward(request, response);
 	}
 
@@ -61,7 +61,7 @@ public class TaskAddController extends HttpServlet {
 			ProjectDAO projectDAO = new ProjectDAO();
 			List<ProjectDTO> projectList = projectDAO.projectFind();
 			request.setAttribute("projectList", projectList);
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskAdd.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskAdd.jsp");
 			rd.forward(request, response);
 			return;
 		}
@@ -70,7 +70,7 @@ public class TaskAddController extends HttpServlet {
 		int employeeIdInt = Integer.parseInt(employeeId);
 		Task task = new Task(projectIdInt, employeeIdInt, taskDetail, taskLimit, taskImportance);
 		request.setAttribute("task", task);
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskAddConfirm.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskAddConfirm.jsp");
 		rd.forward(request, response);
 	}
 

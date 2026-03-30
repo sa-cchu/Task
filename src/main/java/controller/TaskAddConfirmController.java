@@ -39,7 +39,7 @@ public class TaskAddConfirmController extends HttpServlet {
 		boolean result = addService.taskEntryDo(task);
 
 		if (result == true) {
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskAddDone.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskAddDone.jsp");
 			rd.forward(request, response);
 		} else {
 			request.setAttribute("taskAddError", "タスク追加登録に失敗しました");
@@ -49,7 +49,7 @@ public class TaskAddConfirmController extends HttpServlet {
 			ProjectDAO projectDAO = new ProjectDAO();
 			List<ProjectDTO> projectList = projectDAO.projectFind();
 			request.setAttribute("projectList", projectList);
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskAdd.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskAdd.jsp");
 			rd.forward(request, response);
 		}
 	}

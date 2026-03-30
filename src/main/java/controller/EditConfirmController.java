@@ -30,14 +30,14 @@ public class EditConfirmController extends HttpServlet {
 		boolean result = editService.employeeEditDo(employee);
 		
 		if(result == true) {
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/editDone.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/editDone.jsp");
 			rd.forward(request, response);
 		}else {
 			request.setAttribute("editError", "情報の更新に失敗しました");
 			EmployeeDAO dao = new EmployeeDAO();
 			List<EmployeeDTO> employeeList = dao.employeeFind();
 			request.setAttribute("employeeList", employeeList);
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/edit.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/edit.jsp");
 			rd.forward(request, response);
 		}
 	

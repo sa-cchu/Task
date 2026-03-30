@@ -26,7 +26,7 @@ public class UserTaskSearchController extends HttpServlet {
 		List<EmployeeDTO> employeeList = dao.employeeFind();
 		request.setAttribute("employeeList", employeeList);
 
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/userTaskSearch.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/userTaskSearch.jsp");
 		rd.forward(request, response);
 	}
 
@@ -45,7 +45,7 @@ public class UserTaskSearchController extends HttpServlet {
 			request.setAttribute("employeeList", employeeList);
 
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/userTaskSearch.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/userTaskSearch.jsp");
 			rd.forward(request, response);
 			return;
 		}
@@ -64,7 +64,7 @@ public class UserTaskSearchController extends HttpServlet {
 		} else {
 			request.setAttribute("tasks", tasks);
 		}
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/userTaskSearch.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/userTaskSearch.jsp");
 		rd.forward(request, response);
 	}
 

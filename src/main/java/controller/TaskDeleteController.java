@@ -25,7 +25,7 @@ public class TaskDeleteController extends HttpServlet {
 		TaskDAO taskDAO =new TaskDAO();
 		List<TaskDTO> taskList =taskDAO.taskFind();
 		request.setAttribute("taskList", taskList);
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskDelete.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskDelete.jsp");
 		rd.forward(request, response);
 
 	}
@@ -43,7 +43,7 @@ public class TaskDeleteController extends HttpServlet {
 			List<TaskDTO> taskList =taskDAO.taskFind();
 			request.setAttribute("taskList", taskList);
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskDelete.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskDelete.jsp");
 			rd.forward(request, response);
 			return;
 		}
@@ -54,14 +54,14 @@ public class TaskDeleteController extends HttpServlet {
 		boolean result = deleteService.taskDeleteDo(task);
 
 		if (result == true) {
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskDeleteDone.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskDeleteDone.jsp");
 			rd.forward(request, response);
 		} else {
 			TaskDAO taskDAO =new TaskDAO();
 			List<TaskDTO> taskList =taskDAO.taskFind();
 			request.setAttribute("taskList", taskList);
 			request.setAttribute("deleteError", "タスク情報の削除に失敗しました");
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskDelete.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskDelete.jsp");
 			rd.forward(request, response);
 		}
 	}

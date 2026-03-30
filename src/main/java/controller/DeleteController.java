@@ -25,7 +25,7 @@ public class DeleteController extends HttpServlet {
 		List<EmployeeDTO> employeeList = dao.employeeFind();
 		request.setAttribute("employeeList", employeeList);
 
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/delete.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/delete.jsp");
 		rd.forward(request, response);
 	}
 
@@ -37,7 +37,7 @@ public class DeleteController extends HttpServlet {
 		boolean result = deleteService.employeeDleteDo(employee);
 
 		if (result == true) {
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/deleteDone.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/deleteDone.jsp");
 			rd.forward(request, response);
 		} else {
 			request.setAttribute("deleteError", "メンバー削除に失敗しました");
@@ -45,7 +45,7 @@ public class DeleteController extends HttpServlet {
 			List<EmployeeDTO> employeeList = dao.employeeFind();
 			request.setAttribute("employeeList", employeeList);
 			
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/delete.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/delete.jsp");
 			rd.forward(request, response);
 		}
 	}

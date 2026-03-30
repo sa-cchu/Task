@@ -38,8 +38,8 @@ public class LoginController extends HttpServlet {
 			session.setAttribute("employee", employee);
 			session.setAttribute("employeeId", employee.getEmployeeId());
 			//管理者かで分岐
-			if (employee.getAuthority().equals("adomin")) {
-				RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/home.jsp");
+			if (employee.getAuthority().equals("admin")) {
+				RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/home.jsp");
 				rd.forward(request, response);
 			} else {
 				RequestDispatcher rd = request.getRequestDispatcher("/jsp/user/userhome.jsp");

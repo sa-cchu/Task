@@ -19,7 +19,7 @@ public class AddController extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/add.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/add.jsp");
 		rd.forward(request, response);
 	}
 
@@ -42,7 +42,7 @@ public class AddController extends HttpServlet {
 
 		if (validation.hasErrorMsg()) {
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/add.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/add.jsp");
 			rd.forward(request, response);
 			return;
 		}
@@ -53,12 +53,12 @@ public class AddController extends HttpServlet {
 
 		if (result == true) {
 			request.setAttribute("addEmployee", addEmployee);
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/addConfirm.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/addConfirm.jsp");
 			rd.forward(request, response);
 		} else {
 			validation.addErrorMsg("入力いただいたID[" + loginId + "]は既に使われています");
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/add.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/add.jsp");
 			rd.forward(request, response);
 
 		}

@@ -26,7 +26,7 @@ public class ProjectTaskSerchController extends HttpServlet {
 		List<ProjectDTO> projectList = projectDAO.projectFind();
 		request.setAttribute("projectList", projectList);
 
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectTaskSearch.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectTaskSearch.jsp");
 		rd.forward(request, response);
 	}
 
@@ -44,7 +44,7 @@ public class ProjectTaskSerchController extends HttpServlet {
 			List<ProjectDTO> projectList = projectDAO.projectFind();
 			request.setAttribute("projectList", projectList);
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectTaskSearch.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectTaskSearch.jsp");
 			rd.forward(request, response);
 			return;
 		}
@@ -68,7 +68,7 @@ public class ProjectTaskSerchController extends HttpServlet {
 	        request.setAttribute("tasks", tasks);
 	    }
 
-	    RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectTaskSearch.jsp");
+	    RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectTaskSearch.jsp");
 	    rd.forward(request, response);
 	}
 	

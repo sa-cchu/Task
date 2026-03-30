@@ -29,12 +29,12 @@ public class AddConfirmController extends HttpServlet {
 		boolean result = employeeRegisterService.employeeEntryDo(employee);
 
 		if (result == true) {
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/addDone.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/addDone.jsp");
 			rd.forward(request, response);
 
 		} else {
 			request.setAttribute("registerError", "新規会員登録に失敗しました");
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/add.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/add.jsp");
 			rd.forward(request, response);
 		}
 	}

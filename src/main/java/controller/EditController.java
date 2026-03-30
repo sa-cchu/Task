@@ -25,7 +25,7 @@ public class EditController extends HttpServlet {
 		EmployeeDAO dao = new EmployeeDAO();
 		List<EmployeeDTO> employeeList = dao.employeeFind();
 		request.setAttribute("employeeList", employeeList);
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/edit.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/edit.jsp");
 		rd.forward(request, response);
 	}
 
@@ -48,7 +48,7 @@ public class EditController extends HttpServlet {
 			List<EmployeeDTO> employeeList = dao.employeeFind();
 			request.setAttribute("employeeList", employeeList);
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/edit.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/edit.jsp");
 			rd.forward(request, response);
 			return;
 		}
@@ -61,7 +61,7 @@ public class EditController extends HttpServlet {
 			request.setAttribute("editLoginId", editLoginId);
 			request.setAttribute("editName", editName);
 			request.setAttribute("editPassword", editPassword);
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/editConfirm.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/editConfirm.jsp");
 			rd.forward(request, response);
 		} else {
 			validation.addErrorMsg("入力いただいたID[" + editLoginId + "]は存在しません");
@@ -69,7 +69,7 @@ public class EditController extends HttpServlet {
 			EmployeeDAO dao = new EmployeeDAO();
 			List<EmployeeDTO> employeeList = dao.employeeFind();
 			request.setAttribute("employeeList", employeeList);
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/edit.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/edit.jsp");
 			rd.forward(request, response);
 
 		}

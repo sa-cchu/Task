@@ -25,7 +25,7 @@ public class TaskEditController extends HttpServlet {
 		TaskDAO taskDAO =new TaskDAO();
 		List<TaskDTO> taskList =taskDAO.taskFind();
 		request.setAttribute("taskList", taskList);
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskEdit.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskEdit.jsp");
 		rd.forward(request, response);
 
 	}
@@ -53,7 +53,7 @@ public class TaskEditController extends HttpServlet {
 			List<TaskDTO> taskList =taskDAO.taskFind();
 			request.setAttribute("taskList", taskList);
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskEdit.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskEdit.jsp");
 			rd.forward(request, response);
 			return;
 		}
@@ -72,14 +72,14 @@ public class TaskEditController extends HttpServlet {
 		boolean result = editService.taskEditDo(task);
 
 		if (result == true) {
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskEditDone.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskEditDone.jsp");
 			rd.forward(request, response);
 		} else {
 			TaskDAO taskDAO =new TaskDAO();
 			List<TaskDTO> taskList =taskDAO.taskFind();
 			request.setAttribute("taskList", taskList);
 			request.setAttribute("editError", "情報の更新に失敗しました");
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/taskEdit.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/taskEdit.jsp");
 			rd.forward(request, response);
 		}
 

@@ -26,7 +26,7 @@ public class ProjectEditController extends HttpServlet {
 		List<ProjectDTO> projectList = projectDAO.projectFind();
 		request.setAttribute("projectList", projectList);
 
-		RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectEdit.jsp");
+		RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectEdit.jsp");
 		rd.forward(request, response);
 	}
 
@@ -53,7 +53,7 @@ public class ProjectEditController extends HttpServlet {
 			List<ProjectDTO> projectList = projectDAO.projectFind();
 			request.setAttribute("projectList", projectList);
 
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectEdit.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectEdit.jsp");
 			rd.forward(request, response);
 			return;
 		}
@@ -70,7 +70,7 @@ public class ProjectEditController extends HttpServlet {
 		boolean result = editService.projectEditDo(project);
 
 		if (result == true) {
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectEditDone.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectEditDone.jsp");
 			rd.forward(request, response);
 
 		} else {
@@ -78,7 +78,7 @@ public class ProjectEditController extends HttpServlet {
 			List<ProjectDTO> projectList = projectDAO.projectFind();
 			request.setAttribute("projectList", projectList);
 			request.setAttribute("editError", "情報の更新に失敗しました");
-			RequestDispatcher rd = request.getRequestDispatcher("/jsp/adomin/projectEdit.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("/jsp/admin/projectEdit.jsp");
 			rd.forward(request, response);
 		}
 	}
