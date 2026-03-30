@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -100,17 +101,15 @@ h1 {
 
 /* 列幅調整 */
 .project-table th:nth-child(1),
-.project-table td:nth-child(1) { width: 80px; }   /* プロジェクトID */
+.project-table td:nth-child(1) { width: 320px; }  /* プロジェクト名（広く） */
 .project-table th:nth-child(2),
-.project-table td:nth-child(2) { width: 220px; }  /* プロジェクト名 */
+.project-table td:nth-child(2) { width: 200px; }  /* 依頼会社 */
 .project-table th:nth-child(3),
-.project-table td:nth-child(3) { width: 200px; }  /* 依頼会社 */
+.project-table td:nth-child(3) { width: 95px; }   /* 受付日（短く） */
 .project-table th:nth-child(4),
-.project-table td:nth-child(4) { width: 100px; }  /* 受付日 */
+.project-table td:nth-child(4) { width: 95px; }   /* 期日 */
 .project-table th:nth-child(5),
-.project-table td:nth-child(5) { width: 100px; }  /* 期日 */
-.project-table th:nth-child(6),
-.project-table td:nth-child(6) { width: 80px; }   /* 進捗 */
+.project-table td:nth-child(5) { width: 80px; }   /* 進捗 */
 
 /* フォームカード風デザイン（元のまま） */
 .card-container {
@@ -219,7 +218,7 @@ h1 {
             <table class="project-table">
                 <thead>
                     <tr>
-                        <th>ID</th>
+                        <!-- <th>ID</th> 非表示 -->
                         <th>プロジェクト名</th>
                         <th>依頼会社</th>
                         <th>受付日</th>
@@ -230,11 +229,11 @@ h1 {
                 <tbody>
                     <c:forEach var="p" items="${projectList}">
                         <tr>
-                            <td>${p.projectId}</td>
+                            <!-- <td>${p.projectId}</td> 非表示 -->
                             <td>${p.projectName}</td>
                             <td>${p.client}</td>
-                            <td>${p.receptionDate}</td>
-                            <td>${p.projectLimit}</td>
+                            <td>${fn:substring(p.receptionDate, 0, 10)}</td>
+                            <td>${fn:substring(p.projectLimit, 0, 10)}</td>
                             <td>${p.projectProgress}</td>
                         </tr>
                     </c:forEach>
@@ -262,8 +261,15 @@ h1 {
         <form action="/Task/projectEdit" method="post"onsubmit="return confirm('本当に編集しますか？');">
             <table>
                 <tr>
-                    <th>ID</th>
-                    <td><input type="text" name="editProjectId" placeholder="半角数字"></td>
+                    <th>対象プロジェクト</th>
+                    <td>
+                        <select name="editProjectId" required>
+                            <option value="" disabled selected>選択してください</option>
+                            <c:forEach var="p" items="${projectList}">
+                                <option value="${p.projectId}">${p.projectName}</option>
+                            </c:forEach>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
                     <th>期日</th>

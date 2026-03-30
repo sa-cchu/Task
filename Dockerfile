@@ -8,5 +8,5 @@ RUN mvn clean package -DskipTests
 
 # 2. 実行用ステージ
 FROM tomcat:9-jdk17
-# ビルドステージで作られた完成品(.war)をTomcatのwebappsに配置
-COPY --from=builder /app/target/Task.war /usr/local/tomcat/webapps/
+COPY --from=builder /app/target/Task.war /tmp/
+RUN mkdir /usr/local/tomcat/webapps/Task && cd /usr/local/tomcat/webapps/Task && jar -xf /tmp/Task.war && rm /tmp/Task.war

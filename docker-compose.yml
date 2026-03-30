@@ -5,10 +5,18 @@ services:
     build: .
     ports:
       - "8888:8080"
+      - "8000:8000"
     environment:
+      - JPDA_ADDRESS=*:8000
+      - JPDA_TRANSPORT=dt_socket
       - DB_URL=jdbc:postgresql://db:5432/postgres
       - DB_USER=postgres
       - DB_PASSWORD=password
+    volumes:
+      - ./src/main/webapp/css:/usr/local/tomcat/webapps/Task/css
+      - ./src/main/webapp/jsp:/usr/local/tomcat/webapps/Task/jsp
+      - ./src/main/webapp/index.jsp:/usr/local/tomcat/webapps/Task/index.jsp
+    command: ["catalina.sh", "jpda", "run"]
     depends_on:
       - db
 
